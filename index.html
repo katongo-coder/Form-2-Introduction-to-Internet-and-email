@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 2 ICT: Introduction to Internet &amp; Email - Mr. Katongo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #eef2ff; overflow-x: hidden; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .scrolling-container { width: 100%; overflow: hidden; background: #4338ca; color: white; padding: 12px 0; position: fixed; top: 0; left: 0; z-index: 50; white-space: nowrap; }
+        .scrolling-text { display: inline-block; animation: scrollText 18s linear infinite; font-weight: 800; text-transform: uppercase; }
+        .selected { border-color: #4338ca !important; background-color: #e0e7ff !important; }
+        @keyframes rotateTitle { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .rotating-section { display: flex; justify-content: center; margin-top: 3rem; margin-bottom: 1.5rem; }
+        .rotating-text { display: inline-block; animation: rotateTitle 15s linear infinite; transform-origin: center; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 0 !important; }
+            .scrolling-container, .rotating-section { display: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4 pt-24 min-h-screen flex flex-col items-center">
+    <div class="scrolling-container no-print">
+        <div class="scrolling-text">Prepared By Mr. Katongo • Form 2 ICT: Introduction to Internet &amp; Email • 30-Question Assessment • Mr. Katongo</div>
+    </div>
+
+    <div class="max-w-3xl w-full">
+        <div id="reg-box" class="bg-white p-10 rounded-[40px] shadow-2xl border border-indigo-100 no-print">
+            <h2 class="text-2xl font-black text-indigo-950 mb-2 uppercase">Learner's Registration</h2>
+            <p class="text-xs font-bold text-slate-400 mb-6 uppercase tracking-widest">Form 2 • Introduction to Internet (Web Browsing) &amp; Email Skills</p>
+            <input type="text" id="sName" placeholder="Enter Full Name (Required)" class="w-full p-4 mb-4 border rounded-2xl outline-none focus:ring-4 focus:ring-indigo-100 transition">
+            <input type="text" id="sId" placeholder="Enter Learner's ID Number (Optional)" class="w-full p-4 mb-6 border rounded-2xl outline-none focus:ring-4 focus:ring-indigo-100 transition">
+            <button onclick="start()" id="startB" disabled class="w-full bg-indigo-700 text-white py-5 rounded-2xl font-black opacity-30 shadow-lg uppercase tracking-widest transition-all">Start Assessment</button>
+        </div>
+
+        <div id="quiz-box" class="hidden bg-white p-10 rounded-[40px] shadow-2xl border border-indigo-100 no-print">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div class="bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100"><span id="timer" class="font-black text-indigo-700">00:00</span></div>
+                <span id="prog" class="text-xs font-black text-slate-400 uppercase tracking-widest"></span>
+            </div>
+            <h2 id="qText" class="text-2xl font-bold text-slate-800 mb-10 leading-tight"></h2>
+            <div id="opts" class="space-y-4"></div>
+            <div class="flex justify-end mt-10">
+                <button id="nextB" disabled class="bg-indigo-700 text-white px-12 py-4 rounded-2xl font-black shadow-lg disabled:opacity-20 uppercase tracking-widest">Next Question</button>
+            </div>
+        </div>
+
+        <div id="res-box" class="hidden space-y-8">
+            <div class="bg-white p-10 rounded-[40px] shadow-2xl border-b-[12px] border-indigo-700 print-card">
+                <h2 class="text-3xl font-black text-slate-800 text-center uppercase mb-1 tracking-tight">Official ICT Report</h2>
+                <p class="text-center font-black text-indigo-700 uppercase tracking-[0.2em] text-[10px] mb-1">FORM 2 • INTRODUCTION TO INTERNET &amp; EMAIL</p>
+                <p class="text-center font-black text-indigo-700 uppercase tracking-[0.2em] text-[10px] mb-8">Approved By Mr. Katongo</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-8 bg-slate-50 p-6 rounded-3xl border border-indigo-100">
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Learner's Name:</p><p id="rn" class="font-black text-slate-800 text-lg"></p></div>
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Learner's ID:</p><p id="ri" class="font-black text-slate-800 text-lg"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Attempt(s):</p><p id="ra" class="font-black text-indigo-700"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time Taken:</p><p id="rt" class="font-black text-slate-800"></p></div>
+                </div>
+
+                <div class="text-center py-4">
+                    <p class="text-7xl font-black text-indigo-700 mb-2"><span id="pct"></span>%</p>
+                    <p class="text-xl font-bold text-slate-700 uppercase">Score: <span id="raw"></span></p>
+                    <p id="grade" class="mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest"></p>
+                    <p id="auto-status" class="mt-4 text-[10px] font-bold text-slate-400 uppercase italic">Processing The Results...</p>
+                </div>
+
+                <div class="mt-8 p-6 bg-indigo-50 rounded-3xl border border-indigo-100 italic">
+                    <p class="text-[10px] font-black text-indigo-700 uppercase tracking-widest mb-2">Mr Katongo's Remarks:</p>
+                    <p id="remarks" class="text-slate-700 font-semibold leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10 no-print">
+                    <button id="submitBtn" onclick="submitToSheets()" class="bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all">Manual Submit</button>
+                    <button onclick="window.print()" class="bg-indigo-700 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Download/Print PDF</button>
+                    <button onclick="restart()" class="bg-slate-800 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Retake Quiz</button>
+                </div>
+
+                <!-- Hidden affiliate banner (shown only after quiz finishes, hidden on retake & print) -->
+                <div id="affiliate-banner" class="hidden mt-8 p-6 bg-indigo-50 rounded-3xl border border-indigo-100 text-center no-print">
+                    <p class="text-sm font-bold text-slate-700 mb-3">
+                        For Entrepreneurial Teachers &amp; Business Owners: Promoting a school, tutoring service or shop online?
+                    </p>
+                    <a href="https://getstartedtiktok.partnerlinks.io/egmrswqbskhx"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-slate-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        Get Started with TikTok Ads
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-[40px] shadow-xl border border-indigo-100 print-card">
+                <h3 class="text-xl font-black text-slate-800 mb-8 border-b pb-4">Performance Review</h3>
+                <div id="revList" class="space-y-6"></div>
+                <div class="mt-12 pt-8 border-t text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">ICT • Prepared by Mr. Katongo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="rotating-section no-print">
+        <div class="rotating-text bg-white px-10 py-5 rounded-full shadow-lg border-2 border-indigo-100 font-black text-indigo-700 uppercase text-xs tracking-widest">Prepared By Mr. Katongo</div>
+    </footer>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2026</span> Prepared By Mr. Katongo</p>
+
+    <script>
+        const data = [
+            {
+                question: "What is the Internet?",
+                correctText: "A global network of computers and digital devices connected to share information and resources",
+                rationale: "The Internet links devices worldwide for communication, learning and services.",
+                answerOptions: [
+                    { text: "A global network of computers and digital devices connected to share information and resources", isCorrect: true },
+                    { text: "A single desktop printer attached to one PC", isCorrect: false },
+                    { text: "A word processor used only offline", isCorrect: false },
+                    { text: "A metal cabinet for storing textbooks", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is a main use of the Internet in education?",
+                correctText: "Online learning and research",
+                rationale: "Learners use the Internet to search topics, study and access educational resources.",
+                answerOptions: [
+                    { text: "Online learning and research", isCorrect: true },
+                    { text: "Replacing chalkboards with batteries", isCorrect: false },
+                    { text: "Printing paper without ink", isCorrect: false },
+                    { text: "Cooling a CPU fan", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which three requirements are needed to access the Internet?",
+                correctText: "A digital device, an Internet connection (with an ISP) and a web browser",
+                rationale: "Hardware, connectivity/ISP and browser software are core requirements.",
+                answerOptions: [
+                    { text: "A digital device, an Internet connection (with an ISP) and a web browser", isCorrect: true },
+                    { text: "A projector, a scanner and a ruler", isCorrect: false },
+                    { text: "A DVD drive, a fax machine, and chalk", isCorrect: false },
+                    { text: "A mouse pad, a stapler and an eraser", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is a web browser?",
+                correctText: "Software used to access and view websites on the Internet",
+                rationale: "Browsers render web pages and handle navigation.",
+                answerOptions: [
+                    { text: "Software used to access and view websites on the Internet", isCorrect: true },
+                    { text: "A physical cable that carries electricity", isCorrect: false },
+                    { text: "A folder that stores deleted emails", isCorrect: false },
+                    { text: "A company that prints textbooks", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is an example of a web browser?",
+                correctText: "Google Chrome",
+                rationale: "Google Chrome, Mozilla Firefox, Microsoft Edge, Safari, UC browser and Opera are web browsers.",
+                answerOptions: [
+                    { text: "Google Chrome", isCorrect: true },
+                    { text: "Gmail", isCorrect: false },
+                    { text: "Bing", isCorrect: false },
+                    { text: "Yahoo Mail", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the difference between a website and a web page?",
+                correctText: "A website is a collection of related web pages; a web page is a single page of information",
+                rationale: "Multiple linked web pages make up a website.",
+                answerOptions: [
+                    { text: "A website is a collection of related web pages; a web page is a single page of information", isCorrect: true },
+                    { text: "A web page is always a video; a website is a password", isCorrect: false },
+                    { text: "They mean the exact same thing as an ISP", isCorrect: false },
+                    { text: "A website only works without a browser", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is a URL?",
+                correctText: "The address of a website or resource on the Internet",
+                rationale: "A URL (Uniform Resource Locator) identifies where a page lives online.",
+                answerOptions: [
+                    { text: "The address of a website or resource on the Internet", isCorrect: true },
+                    { text: "A type of computer virus", isCorrect: false },
+                    { text: "An email attachment format", isCorrect: false },
+                    { text: "A keyboard shortcut for copying", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is a search engine?",
+                correctText: "Google",
+                rationale: "Search engines such as Google, Bing, Ask, Yandex, Baidu, DuckduckGo, AOL and Yahoo help locate information on the web.",
+                answerOptions: [
+                    { text: "Google", isCorrect: true },
+                    { text: "Drafts", isCorrect: false },
+                    { text: "Safari", isCorrect: false },
+                    { text: "Outlook", isCorrect: false }
+                ]
+            },
+            {
+                question: "In a web browser window, what is the Address Bar used for?",
+                correctText: "Typing website addresses (URLs)",
+                rationale: "Entering a URL in the address bar loads that destination.",
+                answerOptions: [
+                    { text: "Typing website addresses (URLs)", isCorrect: true },
+                    { text: "Storing unfinished email drafts", isCorrect: false },
+                    { text: "Adjusting speaker volume", isCorrect: false },
+                    { text: "Formatting margins in a spreadsheet", isCorrect: false }
+                ]
+            },
+            {
+                question: "What do Tabs in a web browser allow you to do?",
+                correctText: "Open multiple web pages at the same time in one window",
+                rationale: "Tabs let you switch easily between pages or items on the menu.",
+                answerOptions: [
+                    { text: "Open multiple web pages at the same time in one window", isCorrect: true },
+                    { text: "Permanently delete your ISP account", isCorrect: false },
+                    { text: "Send emails without a recipient", isCorrect: false },
+                    { text: "Print documents on both sides automatically", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which navigation button reloads the current web page?",
+                correctText: "Refresh / Reload",
+                rationale: "Refresh fetches the latest version of the active page.",
+                answerOptions: [
+                    { text: "Refresh / Reload", isCorrect: true },
+                    { text: "Compose", isCorrect: false },
+                    { text: "Trash", isCorrect: false },
+                    { text: "Subject", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the Search Box on a search engine used for?",
+                correctText: "Entering keywords to find information on the Internet",
+                rationale: "Keywords help search engines match relevant pages.",
+                answerOptions: [
+                    { text: "Entering keywords to find information on the Internet", isCorrect: true },
+                    { text: "Setting the monitor brightness", isCorrect: false },
+                    { text: "Backing up the hard drive", isCorrect: false },
+                    { text: "Adding a signature to a letter", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the correct order for searching the Internet using a search engine?",
+                correctText: "Open browser, type search engine address, enter keywords, press Enter",
+                rationale: "Follow the standard browsing and query steps.",
+                answerOptions: [
+                    { text: "Open browser, type search engine address, enter keywords, press Enter", isCorrect: true },
+                    { text: "Shut down PC, unplug router, open Inbox, press Enter", isCorrect: false },
+                    { text: "Open Trash, type password, close browser, print", isCorrect: false },
+                    { text: "Delete history, attach file, click Back, restart", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is a rule for safe Internet use?",
+                correctText: "Do not share personal information online and avoid suspicious links",
+                rationale: "Protecting personal details and avoiding untrusted links reduces risk.",
+                answerOptions: [
+                    { text: "Do not share personal information online and avoid suspicious links", isCorrect: true },
+                    { text: "Share your password with strangers in chat", isCorrect: false },
+                    { text: "Stay logged in on every public computer", isCorrect: false },
+                    { text: "Download every pop-up file you see", isCorrect: false }
+                ]
+            },
+            {
+                question: "Why should you log out from shared computers after browsing?",
+                correctText: "To prevent other users from accessing your accounts",
+                rationale: "Shared lab or cafe machines should not retain active sessions.",
+                answerOptions: [
+                    { text: "To prevent other users from accessing your accounts", isCorrect: true },
+                    { text: "To speed up the ISP tower", isCorrect: false },
+                    { text: "To convert URLs into emails", isCorrect: false },
+                    { text: "To clear the keyboard layout", isCorrect: false }
+                ]
+            },
+            {
+                question: "What does ISP stand for in Internet access?",
+                correctText: "Internet Service Provider",
+                rationale: "An ISP supplies connectivity to the Internet.",
+                answerOptions: [
+                    { text: "Internet Service Provider", isCorrect: true },
+                    { text: "Internal Storage Program", isCorrect: false },
+                    { text: "Input System Protocol", isCorrect: false },
+                    { text: "Internet Security Print", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is email (electronic mail)?",
+                correctText: "A method of sending and receiving messages and files electronically over the Internet",
+                rationale: "Email enables fast digital communication.",
+                answerOptions: [
+                    { text: "A method of sending and receiving messages as well as files electronically over the Internet", isCorrect: true },
+                    { text: "A physical stamp used on letters", isCorrect: false },
+                    { text: "A type of Wi-Fi router", isCorrect: false },
+                    { text: "A screen-sharing cable", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is a valid email address format?",
+                correctText: "username@domainname",
+                rationale: "Example from notes: student@gmail.com.",
+                answerOptions: [
+                    { text: "username@domainname", isCorrect: true },
+                    { text: "www.username.domain", isCorrect: false },
+                    { text: "username#domain#com", isCorrect: false },
+                    { text: "@domainname.username", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of these is a common email service provider?",
+                correctText: "Gmail",
+                rationale: "Gmail, Yahoo Mail and Outlook/Hotmail are common email services.",
+                answerOptions: [
+                    { text: "Gmail", isCorrect: true },
+                    { text: "Mozilla Firefox", isCorrect: false },
+                    { text: "Bing", isCorrect: false },
+                    { text: "Opera", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the Inbox used for in an email interface?",
+                correctText: "Storing received email messages",
+                rationale: "Incoming messages appear in the Inbox.",
+                answerOptions: [
+                    { text: "Storing received email messages", isCorrect: true },
+                    { text: "Storing permanently deleted files", isCorrect: false },
+                    { text: "Editing website CSS code", isCorrect: false },
+                    { text: "Checking router signal bars", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which email folder stores unfinished messages you have started writing?",
+                correctText: "Drafts",
+                rationale: "Drafts hold unsent emails until you finish and send them.",
+                answerOptions: [
+                    { text: "Drafts", isCorrect: true },
+                    { text: "Sent Mail", isCorrect: false },
+                    { text: "Address Bar", isCorrect: false },
+                    { text: "History", isCorrect: false }
+                ]
+            },
+            {
+                question: "Where do emails go after you successfully send them?",
+                correctText: "Sent Mail",
+                rationale: "Sent Mail keeps a record of dispatched messages.",
+                answerOptions: [
+                    { text: "Sent Mail", isCorrect: true },
+                    { text: "Drafts", isCorrect: false },
+                    { text: "Bookmarks", isCorrect: false },
+                    { text: "Downloads", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which email folder contains deleted messages?",
+                correctText: "Trash / Deleted Items",
+                rationale: "Deleted messages move to Trash/Deleted Items.",
+                answerOptions: [
+                    { text: "Trash / Deleted Items", isCorrect: true },
+                    { text: "Compose", isCorrect: false },
+                    { text: "Search Box", isCorrect: false },
+                    { text: "Forward", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which button or option do you click to start writing a new email?",
+                correctText: "Compose",
+                rationale: "Compose opens the new-message editor.",
+                answerOptions: [
+                    { text: "Compose", isCorrect: true },
+                    { text: "Reload", isCorrect: false },
+                    { text: "Unsubscribe", isCorrect: false },
+                    { text: "Zoom Out", isCorrect: false }
+                ]
+            },
+            {
+                question: "In an email message, what is the 'To' field for?",
+                correctText: "Entering the recipient's email address",
+                rationale: "The To field specifies who receives the email.",
+                answerOptions: [
+                    { text: "Entering the recipient's email address", isCorrect: true },
+                    { text: "Attaching a PDF document", isCorrect: false },
+                    { text: "Setting the monitor wallpaper", isCorrect: false },
+                    { text: "Hiding the sender's password", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the purpose of the 'Subject' line in an email?",
+                correctText: "Giving a brief description of what the message is about",
+                rationale: "A clear subject helps the recipient understand the email.",
+                answerOptions: [
+                    { text: "Giving a brief description of what the message is about", isCorrect: true },
+                    { text: "Replacing the main message body", isCorrect: false },
+                    { text: "Creating a new Wi-Fi network", isCorrect: false },
+                    { text: "Deleting spam automatically", isCorrect: false }
+                ]
+            },
+            {
+                question: "What are email Attachments?",
+                correctText: "Files such as documents or pictures sent along with an email",
+                rationale: "Attachments let you share assignments and media.",
+                answerOptions: [
+                    { text: "Files such as documents or pictures sent along with an email", isCorrect: true },
+                    { text: "Web browsers installed on a phone", isCorrect: false },
+                    { text: "Rules for typing in capitals", isCorrect: false },
+                    { text: "Backup power cables", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is a basic rule of email etiquette?",
+                correctText: "Use a clear subject, be polite, check spelling and avoid typing in ALL CAPS",
+                rationale: "ALL CAPS can look like shouting; polite tone and proofreading are best practice.",
+                answerOptions: [
+                    { text: "Use a clear subject, be polite, check spelling and avoid typing in ALL CAPS", isCorrect: true },
+                    { text: "Leave the subject blank and use slang only", isCorrect: false },
+                    { text: "Reply to every spam message you receive", isCorrect: false },
+                    { text: "Send passwords inside plain-text replies", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which practice is part of email safety?",
+                correctText: "Do not open suspicious emails, download unknown attachments or reply to spam",
+                rationale: "Strong passwords and caution with unknown files protect your account.",
+                answerOptions: [
+                    { text: "Do not open suspicious emails, download unknown attachments or reply to spam", isCorrect: true },
+                    { text: "Use '1234' as your email password", isCorrect: false },
+                    { text: "Open every unexpected ZIP attachment immediately", isCorrect: false },
+                    { text: "Forward scam messages to confirm they work", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which of the following is an advantage of using email?",
+                correctText: "Fast communication, low cost, easy file sharing and worldwide reach",
+                rationale: "Email delivers messages quickly across regions at low cost.",
+                answerOptions: [
+                    { text: "Fast communication, low cost, easy file sharing and worldwide reach", isCorrect: true },
+                    { text: "Requires physical postage stamps for every message", isCorrect: false },
+                    { text: "Only works between two computers in one room", isCorrect: false },
+                    { text: "Cannot deliver text messages", isCorrect: false }
+                ]
+            }
+        ];
+
+        const currentYear = new Date().getFullYear();
+        document.getElementById('copyYear').innerText = currentYear > 2026 ? `2026–${currentYear}` : '2026';
+
+        let cur = 0, score = 0, history = [], t = 0, tInt, attempts = 0;
+        const iN = document.getElementById('sName'), iI = document.getElementById('sId'), sB = document.getElementById('startB');
+
+        const validate = () => {
+            sB.disabled = !(iN.value.trim().length > 0);
+            sB.style.opacity = sB.disabled ? '0.3' : '1';
+        };
+        iN.oninput = validate;
+
+        function start() {
+            attempts++;
+            document.getElementById('reg-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            startTimer();
+            show();
+        }
+
+        function startTimer() {
+            t = 0;
+            clearInterval(tInt);
+            tInt = setInterval(() => {
+                t++;
+                const m = Math.floor(t / 60).toString().padStart(2, '0');
+                const s = (t % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function show() {
+            const q = data[cur];
+            document.getElementById('nextB').disabled = true;
+            document.getElementById('prog').innerText = `Progress: ${cur + 1} / ${data.length}`;
+            document.getElementById('qText').innerText = q.question;
+            const oD = document.getElementById('opts');
+            oD.innerHTML = '';
+
+            [...q.answerOptions].sort(() => Math.random() - 0.5).forEach(o => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 border-2 border-slate-100 rounded-3xl font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-slate-50";
+                b.innerText = o.text;
+                b.onclick = () => {
+                    Array.from(oD.children).forEach(c => c.classList.remove('selected'));
+                    b.classList.add('selected');
+                    b.dataset.c = o.isCorrect;
+                    b.dataset.t = o.text;
+                    document.getElementById('nextB').disabled = false;
+                };
+                oD.appendChild(b);
+            });
+        }
+
+        document.getElementById('nextB').onclick = () => {
+            const sel = document.querySelector('.selected');
+            const isC = sel.dataset.c === "true";
+            if (isC) score++;
+            history.push({ q: data[cur].question, u: sel.dataset.t, c: data[cur].correctText, r: data[cur].rationale, isC });
+            cur++;
+            if (cur < data.length) show(); else finish();
+        };
+
+        function finish() {
+            clearInterval(tInt);
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('res-box').classList.remove('hidden');
+            document.getElementById('affiliate-banner').classList.remove('hidden');
+
+            const p = Math.round((score / data.length) * 100);
+            const name = iN.value.trim();
+
+            let remText = "";
+            if (p === 100) remText = `Outstanding, ${name}! You have mastered web browsing, search and email skills.`;
+            else if (p >= 80) remText = `Great work, ${name}. You clearly understand Internet safety, browsers and email etiquette.`;
+            else if (p >= 50) remText = `Good effort, ${name}. You passed—review the rationales below to strengthen your revision.`;
+            else remText = `${name}, revise the Form 2 Internet and email notes below and retake the quiz.`;
+
+            document.getElementById('pct').innerText = p;
+            document.getElementById('raw').innerText = `${score} / ${data.length}`;
+            document.getElementById('rn').innerText = name;
+            document.getElementById('ri').innerText = iI.value.trim() || "Not Provided";
+            document.getElementById('ra').innerText = attempts;
+            document.getElementById('rt').innerText = document.getElementById('timer').innerText;
+            document.getElementById('remarks').innerText = remText;
+
+            const g = document.getElementById('grade');
+            g.innerText = p >= 50 ? "STATUS: PASSED" : "STATUS: NEEDS REVIEW";
+            g.className = `mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest ${p >= 50 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+
+            const list = document.getElementById('revList');
+            list.innerHTML = '';
+            history.forEach((h, i) => {
+                const d = document.createElement('div');
+                d.className = `p-8 rounded-[40px] shadow-xl border-l-[10px] print-card ${h.isC ? 'border-green-500 bg-green-50/40' : 'border-red-500 bg-red-50/40'}`;
+                d.innerHTML = `
+                    <p class="font-black text-lg text-slate-800">${i + 1}. ${h.q}</p>
+                    <div class="mt-4 space-y-2">
+                        <p class="text-sm"><b>${name}'s Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
+                        ${!h.isC ? `<p class="text-sm text-green-700"><b>Mr Katongo's Correct Answer:</b> ${h.c}</p>` : ''}
+                    </div>
+                    <div class="mt-6 p-4 bg-indigo-50/70 rounded-2xl border border-indigo-100 text-xs italic text-slate-600">
+                        <b class="text-indigo-700 uppercase tracking-widest block mb-1">Mr. Katongo's Rationale:</b> ${h.r}
+                    </div>`;
+                list.appendChild(d);
+            });
+
+            // AUTOMATIC SUBMISSION TO DATABASE
+            submitToSheets(true);
+        }
+
+        function submitToSheets(isAuto = false) {
+            const btn = document.getElementById('submitBtn');
+            const statusEl = document.getElementById('auto-status');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzgT05HBRdUdtZNJMrbs6674BaAqC3NTOpdEIhDJGEQYQb871YIooRED5BwyU4ce-Jl/exec';
+
+            if (!isAuto) {
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+            }
+
+            const payload = {
+                name: iN.value.trim(),
+                sid: iI.value.trim() || "N/A",
+                pct: Math.round((score / data.length) * 100),
+                duration: document.getElementById('timer').innerText,
+                subject: "Form 2 ICT - Introduction to Internet & Email"
+            };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                if (isAuto) {
+                    statusEl.innerText = "Results auto-processed successfully ✅";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-green-600 uppercase italic";
+                }
+                btn.innerText = "Processed ✅";
+                btn.classList.replace('bg-orange-500', 'bg-green-600');
+                btn.disabled = true;
+            }).catch(error => {
+                console.error("Error:", error);
+                if (isAuto) {
+                    statusEl.innerText = "Auto-processing failed. Please use manual button.";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-red-500 uppercase italic";
+                } else {
+                    btn.innerText = "Retry Processing";
+                    btn.disabled = false;
+                    alert("Processing failed. Check your connection.");
+                }
+            });
+        }
+
+        function restart() {
+            attempts++;
+            cur = 0;
+            score = 0;
+            history = [];
+            t = 0;
+
+            document.getElementById('timer').innerText = "00:00";
+            document.getElementById('auto-status').innerText = "Attempting automatic processing...";
+            document.getElementById('auto-status').className = "mt-4 text-[10px] font-bold text-slate-400 uppercase italic";
+            document.getElementById('submitBtn').innerText = "Manual Processing";
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').className = "bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all";
+
+            // Hide the results box and affiliate banner for the new attempt
+            document.getElementById('res-box').classList.add('hidden');
+            document.getElementById('affiliate-banner').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+
+            startTimer();
+            show();
+        }
+    </script>
+
+    <script> const copyYearEl = document.getElementById('copyYear'); if (copyYearEl) { copyYearEl.textContent = new Date().getFullYear(); } 
+</script>
+</body>
+</html>
